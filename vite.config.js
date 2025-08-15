@@ -7,5 +7,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+<<<<<<< HEAD
   base: "/ochi-design/"
+=======
+  base: "/"
+>>>>>>> bc8e927c21081152e142beb2c6d8ec746cbd3bcb
 })
