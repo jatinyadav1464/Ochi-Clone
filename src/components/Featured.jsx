@@ -1,110 +1,86 @@
-<<<<<<< HEAD
-import React from 'react'
+import { motion } from "framer-motion";
+import React, { useState } from "react";
 
 function Featured() {
-  return (
-    <div className='w-full py-10 sm:py-16 md:py-20 bg-black border-t border-zinc-800 rounded-t-3xl'>
-      {/* Title Section */}
-      <div className='px-5 sm:px-10 md:px-15 lg:px-20'>
-        <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold mb-5 sm:mb-8 md:mb-10'>Featured projects</h1>
-        <div className='border-b border-zinc-600 w-full'></div>
-      </div>
-      
-      {/* Projects Grid */}
-      <div className='px-5 sm:px-10 md:px-15 lg:px-20 mt-8 sm:mt-12 md:mt-16'>
-        <div className='flex flex-col lg:flex-row gap-5 sm:gap-8 md:gap-10'>
-          {/* Project 1 - Salience Labs */}
-          <div className='relative w-full lg:w-1/2 h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[75vh]'>
-            <h1 className='absolute left-full -translate-x-1/2 top-1/2 -translate-y-1/2 z-[9] 
-                          text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 
-                          font-semibold leading-none tracking-tighter text-cyan-300'>
-              SALIENCE LABS
-            </h1>
-            <div className='w-full h-full rounded-xl overflow-hidden'>
-              <img 
-                src="src/components/Salience_Website_cover-1326x1101.png" 
-                alt="Salience Labs Project" 
-                className='w-full h-full object-cover'
-              />
-            </div>
-          </div>
+  const [hoveredCard, setHoveredCard] = useState(null);
 
-          {/* Project 2 - SOMA */}
-          <div className='relative w-full lg:w-1/2 h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[75vh]'>
-            <h1 className='absolute right-full translate-x-1/2 top-1/2 -translate-y-1/2 z-[9] 
-                          text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 
-                          font-semibold leading-none tracking-tighter text-cyan-300'>
-              {"SOMA".split('').map((item, index) => (
-                <span key={index}>{item}</span>
+  const projects = [
+    {
+      name: "SALIENCE LABS",
+      img: "src/components/Salience_Website_cover-1326x1101.png",
+    },
+    {
+      name: "SOMA",
+      img: "src/components/Soma_Website_0-1.png",
+    },
+  ];
+
+  return (
+    <div className="w-full py-20 bg-white border-none rounded-3xl overflow-hidden">
+      <div className="px-6 sm:px-12 lg:px-20">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold mb-4">
+          Featured projects
+        </h1>
+        <div className="border-b border-zinc-600 mb-10"></div>
+
+        <div className="relative flex flex-col md:flex-row gap-10">
+          {/* Text overlay between images on desktop */}
+          {hoveredCard !== null && (
+            <h1
+              className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none
+                text-5xl lg:text-8xl font-bold text-cyan-300 tracking-tighter flex-wrap justify-center"
+            >
+              {projects[hoveredCard].name.split("").map((char, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ y: "100%" }}
+                  animate={{ y: "0%" }}
+                  exit={{ y: "100%" }}
+                  transition={{ ease: [0, 0.55, 0.45, 1], delay: i * 0.06 }}
+                  className="inline-block"
+                >
+                  {char}
+                </motion.span>
               ))}
             </h1>
-            <div className='w-full h-full rounded-xl overflow-hidden'>
-              <img 
-                src="src/components/Soma_Website_0-1.png" 
-                alt="SOMA Project" 
-                className='w-full h-full object-cover'
+          )}
+
+          {/* Cards */}
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className="relative w-full md:w-1/2 h-[60vh] md:h-[75vh] rounded-xl overflow-hidden cursor-pointer"
+              onMouseEnter={() => setHoveredCard(index)}
+              onMouseLeave={() => setHoveredCard(null)}
+            >
+              <img
+                src={project.img}
+                alt={project.name}
+                className="w-full h-full object-cover rounded-xl"
               />
+
+              {/* Text on top of each image for small screens (always visible) */}
+              <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                text-4xl sm:text-5xl md:hidden font-semibold text-cyan-300 tracking-tighter flex flex-wrap justify-center"
+              >
+                {project.name.split("").map((char, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ y: "100%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ ease: [0, 0.55, 0.45, 1], delay: i * 0.06 }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </h1>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-=======
-import React from 'react'
-
-function Featured() {
-  return (
-    <div className='w-full py-10 sm:py-16 md:py-20 bg-black border-t border-zinc-800 rounded-t-3xl'>
-      {/* Title Section */}
-      <div className='px-5 sm:px-10 md:px-15 lg:px-20'>
-        <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold mb-5 sm:mb-8 md:mb-10'>Featured projects</h1>
-        <div className='border-b border-zinc-600 w-full'></div>
-      </div>
-      
-      {/* Projects Grid */}
-      <div className='px-5 sm:px-10 md:px-15 lg:px-20 mt-8 sm:mt-12 md:mt-16'>
-        <div className='flex flex-col lg:flex-row gap-5 sm:gap-8 md:gap-10'>
-          {/* Project 1 - Salience Labs */}
-          <div className='relative w-full lg:w-1/2 h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[75vh]'>
-            <h1 className='absolute left-full -translate-x-1/2 top-1/2 -translate-y-1/2 z-[9] 
-                          text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 
-                          font-semibold leading-none tracking-tighter text-cyan-300'>
-              SALIENCE LABS
-            </h1>
-            <div className='w-full h-full rounded-xl overflow-hidden'>
-              <img 
-                src="src/components/Salience_Website_cover-1326x1101.png" 
-                alt="Salience Labs Project" 
-                className='w-full h-full object-cover'
-              />
-            </div>
-          </div>
-
-          {/* Project 2 - SOMA */}
-          <div className='relative w-full lg:w-1/2 h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[75vh]'>
-            <h1 className='absolute right-full translate-x-1/2 top-1/2 -translate-y-1/2 z-[9] 
-                          text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 
-                          font-semibold leading-none tracking-tighter text-cyan-300'>
-              {"SOMA".split('').map((item, index) => (
-                <span key={index}>{item}</span>
-              ))}
-            </h1>
-            <div className='w-full h-full rounded-xl overflow-hidden'>
-              <img 
-                src="src/components/Soma_Website_0-1.png" 
-                alt="SOMA Project" 
-                className='w-full h-full object-cover'
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
->>>>>>> bc8e927c21081152e142beb2c6d8ec746cbd3bcb
-export default Featured
+export default Featured;
