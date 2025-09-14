@@ -7,11 +7,11 @@ function Featured() {
   const projects = [
     {
       name: "SALIENCE LABS",
-      img: "src/components/Salience_Website_cover-1326x1101.png",
+      img: "/images/Salience_Website_cover-1326x1101.png",
     },
     {
       name: "SOMA",
-      img: "src/components/Soma_Website_0-1.png",
+      img: "/images/Soma_Website_0-1.png",
     },
   ];
 

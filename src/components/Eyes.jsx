@@ -32,7 +32,7 @@ function Eyes() {
       <div
         data-scroll
         data-scroll-speed="-.7"
-        className='relative w-full h-full bg-cover bg-center bg-[url("src/components/Top-Viewbbcbv-1-1440x921.webp")]'
+        className='relative w-full h-full bg-cover bg-center bg-[url("/images/Top-Viewbbcbv-1-1440x921.webp")]'
       >
         <div className="absolute flex gap-4 sm:gap-8 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           {[1, 2].map((i) => (

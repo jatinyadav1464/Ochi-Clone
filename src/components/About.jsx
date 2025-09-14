@@ -36,7 +36,7 @@ function About() {
         {/* Right Image */}
         <div className="w-full lg:w-3/5 flex justify-center">
           <img
-            src="src/components/Homepage-Photo-1326x939.jpg"
+            src="/images/Homepage-Photo-1326x939.jpg"
             alt="approach img"
             className="w-full max-w-2xl lg:max-w-none lg:w-[90%] rounded-md"
           />

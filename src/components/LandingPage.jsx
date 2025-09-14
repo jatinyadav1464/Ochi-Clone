@@ -24,7 +24,7 @@ function LandingPage() {
                       ease: [0.34, 1.56, 0.64, 1],
                       duration: 1.5,
                     }}
-                    className="hidden sm:block w-[8vw] h-[4.5vw] bg-[url('src/components/pexels-suzyhazelwood-1762973.jpg')] border-none rounded-md mr-2 relative bg-cover bg-center"
+                    className="hidden sm:block w-[8vw] h-[4.5vw] bg-[url('/images/pexels-suzyhazelwood-1762973.jpg')] border-none rounded-md mr-2 relative bg-cover bg-center"
                   ></motion.div>
                 )}
                 <h1 className="flex text-4xl sm:text-5xl md:text-[6vw] leading-tight sm:leading-[6vw] tracking-tighter font-bold">
